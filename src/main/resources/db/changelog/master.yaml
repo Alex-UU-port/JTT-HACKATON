@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-users
+      author: krug
+      changes:
+        - sqlFile:
+            path: 001-users.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 002-user-indexes
+      author: krug
+      changes:
+        - sqlFile:
+            path: 002-user-indexes.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 003-friend-requests
+      author: krug
+      changes:
+        - sqlFile:
+            path: 003-friend-requests.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 004-request-indexes
+      author: krug
+      changes:
+        - sqlFile:
+            path: 004-request-indexes.sql
+            relativeToChangelogFile: true
+  - changeSet:
+      id: 005-app-rights
+      author: krug
+      changes:
+        - sqlFile:
+            path: 005-app-rights.sql
+            relativeToChangelogFile: true
+            splitStatements: false
+  - changeSet:
+      id: 006-demo
+      author: krug
+      contextFilter: "@demo"
+      preConditions:
+        - onFail: HALT
+        - onFailMessage: Демонстрационные данные можно загрузить только в пустую базу.
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT (SELECT count(*) FROM users) + (SELECT count(*) FROM friend_requests)
+      changes:
+        - sqlFile:
+            path: 006-demo.sql
+            relativeToChangelogFile: true
