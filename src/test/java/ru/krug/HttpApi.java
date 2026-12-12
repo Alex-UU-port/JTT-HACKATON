@@ -64,14 +64,6 @@ final class HttpApi implements AutoCloseable {
         return call("POST", "/users", body.toString());
     }
 
-    Result send(int sender, int recipient) {
-        return call("POST", "/friend-requests", "{\"recipientId\":" + recipient + "}", String.valueOf(sender));
-    }
-
-    Result incoming(int user) {
-        return get(user, "/friend-requests/incoming");
-    }
-
     @Override
     public void close() {
         http.close();
