@@ -2,6 +2,7 @@ package ru.krug;
 
 import ru.krug.db.Database;
 import ru.krug.db.DatabaseConfig;
+import ru.krug.friends.FriendService;
 import ru.krug.http.Api;
 import ru.krug.users.ReferralCodes;
 import ru.krug.users.UserService;
@@ -16,7 +17,8 @@ public final class Main {
         String host = env.getOrDefault("HTTP_HOST", "127.0.0.1");
         var database = new Database(DatabaseConfig.from(env));
         try {
-            var app = new Api(new UserService(database, new ReferralCodes())).server().start(host, port);
+            var users = new UserService(database, new ReferralCodes());
+            var app = new Api(users, new FriendService(database)).server().start(host, port);
             Runtime.getRuntime().addShutdownHook(new Thread(() -> {
                 try {
                     app.stop();
