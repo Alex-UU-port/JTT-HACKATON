@@ -4,6 +4,7 @@ import io.javalin.Javalin;
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 import ru.krug.db.Database;
+import ru.krug.friends.FriendService;
 import ru.krug.http.Api;
 import ru.krug.users.ReferralCodes;
 import ru.krug.users.UserService;
@@ -25,7 +26,8 @@ abstract class ApiTestBase {
         pg = new TestCluster(directory);
         pg.createRoles();
         database = new Database(pg.config(true));
-        server = new Api(new UserService(database, () -> codes.get())).server().start("127.0.0.1", 0);
+        var users = new UserService(database, () -> codes.get());
+        server = new Api(users, new FriendService(database)).server().start("127.0.0.1", 0);
         api = new HttpApi(server.port());
     }
 

@@ -55,6 +55,14 @@ final class Input {
         return new Registration(body.get("login").textValue(), code);
     }
 
+    static int recipient(Context context) {
+        JsonNode value = object(context, "recipientId", Set.of("recipientId")).get("recipientId");
+        if (!value.isIntegralNumber() || !value.canConvertToInt() || value.intValue() <= 0) {
+            throw INVALID_ID.error();
+        }
+        return value.intValue();
+    }
+
     private static JsonNode object(Context context, String required, Set<String> fields) {
         try {
             byte[] bytes = context.bodyInputStream().readNBytes(LIMIT + 1);
